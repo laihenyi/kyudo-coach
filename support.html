@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="text-scale" content="scale" />
+  <meta name="color-scheme" content="dark" />
+  <title>技術支援 Support — 弓道實時口語教練</title>
+  <style>
+    :root {
+      --bg-canvas: #0B1013;
+      --bg-surface: #121A1F;
+      --bg-elevated: #18232A;
+      --line-subtle: #1F2C34;
+      --line-strong: #334550;
+      --text-primary: #F3F6F5;
+      --text-muted: #94A5AE;
+      --accent: #D94E34;
+      --text-heading: 1.375rem;
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Segoe UI", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--text-primary);
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover, a:focus-visible {
+      color: var(--accent);
+    }
+
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 10;
+      background: rgba(11, 16, 19, 0.94);
+      border-block-end: 1px solid var(--line-subtle);
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      max-inline-size: 60rem;
+      margin-inline: auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.1rem;
+      font-size: var(--text-sm);
+    }
+
+    .site-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      padding-block: 0.25rem;
+    }
+
+    .site-nav a[aria-current="page"] {
+      color: var(--text-primary);
+      font-weight: 600;
+      border-block-end: 2px solid var(--accent);
+    }
+
+    .doc-shell {
+      max-inline-size: 60rem;
+      margin-inline: auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .doc-header {
+      padding-block-end: 2rem;
+      border-block-end: 1px solid var(--line-subtle);
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+
+    .doc-meta {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      max-inline-size: 65ch;
+    }
+
+    .lang-jump {
+      margin-block-start: 1.25rem;
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 0.5rem;
+      overflow: hidden;
+      font-size: var(--text-sm);
+    }
+
+    .lang-jump a {
+      padding: 0.5rem 1rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    .lang-jump a + a {
+      border-inline-start: 1px solid var(--line-strong);
+    }
+
+    .lang-jump a:hover, .lang-jump a:focus-visible {
+      background: var(--bg-elevated);
+    }
+
+    section {
+      padding-block: 2rem;
+      border-block-end: 1px solid var(--line-subtle);
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin: 1.5rem 0 0.5rem;
+      font-size: var(--text-body);
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      max-inline-size: 65ch;
+    }
+
+    ul, ol {
+      margin: 0 0 1rem;
+      padding-inline-start: 1.25rem;
+      max-inline-size: 65ch;
+    }
+
+    li {
+      margin-block-end: 0.5rem;
+    }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 0.5rem;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+      text-decoration: none;
+      margin-block-start: 0.5rem;
+    }
+
+    .cta-link:hover, .cta-link:focus-visible {
+      background: #E25C43;
+      color: #FFFFFF;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      margin-block: 1.25rem;
+      container-type: inline-size;
+    }
+
+    .table-wrapper:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      inline-size: 100%;
+      text-align: left;
+      font-size: var(--text-sm);
+      border: 1px solid var(--line-subtle);
+      border-radius: 0.5rem;
+      background: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    caption {
+      text-align: left;
+      padding: 0.9rem 1rem;
+      font-weight: 700;
+      font-size: var(--text-body);
+      color: var(--text-primary);
+      border-block-end: 1px solid var(--line-subtle);
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+
+    thead th {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 0.75rem 1rem;
+      border-block-end: 1px solid var(--line-strong);
+    }
+
+    tbody th, tbody td {
+      padding: 0.85rem 1rem;
+      border-block-end: 1px solid var(--line-subtle);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child th, tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--bg-surface);
+      font-weight: 600;
+      color: var(--text-primary);
+      min-inline-size: 10.5rem;
+    }
+
+    table.ryuha-table {
+      --label-2: "射系 / Lineage";
+      --label-3: "主要檢核特徵 / Key Calibration";
+    }
+
+    @container (width < 600px) {
+      table {
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        overflow: visible;
+      }
+
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+
+      caption {
+        padding-inline: 0;
+        border-block-end: 0;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        margin-block-end: 1rem;
+        border: 1px solid var(--line-subtle);
+        border-radius: 0.5rem;
+        background: var(--bg-surface);
+        overflow: hidden;
+      }
+
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--bg-elevated);
+        border-block-end: 1px solid var(--line-subtle);
+        min-inline-size: 0;
+      }
+
+      tbody td {
+        border-block-end: 1px solid var(--line-subtle);
+      }
+
+      tbody td:last-child {
+        border-block-end: 0;
+      }
+
+      table.ryuha-table td:nth-child(2)::before {
+        content: var(--label-2) "：";
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      table.ryuha-table td:nth-child(3)::before {
+        content: var(--label-3) "：";
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+    }
+
+    .site-footer {
+      padding-block-start: 2rem;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 40em) {
+      .site-header {
+        position: static;
+        backdrop-filter: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#121A1F" stroke="#334550" stroke-width="2" />
+          <circle cx="32" cy="32" r="21" fill="none" stroke="#F3F6F5" stroke-width="3.5" />
+          <circle cx="32" cy="32" r="12" fill="none" stroke="#F3F6F5" stroke-width="2.5" />
+          <circle cx="32" cy="32" r="5" fill="#D94E34" />
+        </svg>
+        <span>弓道實時口語教練</span>
+      </a>
+      <nav class="site-nav" aria-label="頁面導覽">
+        <a href="./index.html">總覽</a>
+        <a href="./privacy.html">隱私權政策</a>
+        <a href="./support.html" aria-current="page">技術支援</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-shell">
+    <header class="doc-header">
+      <h1>技術支援與使用指南 / Support &amp; User Guide</h1>
+      <p class="doc-meta">弓道實時口語教練（Kyudo AI Voice Coach）v1.0.0 · 支援 iOS 15.0+（iPhone / iPad）與 Android 7.0+（API 24+）</p>
+      <div class="lang-jump" role="navigation" aria-label="語言切換">
+        <a href="#zh-support">繁體中文指南</a>
+        <a href="#en-support">English Guide</a>
+      </div>
+    </header>
+
+    <section id="zh-support" lang="zh-Hant">
+      <h2>快速開始與架機建議</h2>
+      <ol>
+        <li><strong>架設手機</strong>：手機直立固定在腳架上，架在射手正前方約 3 公尺、腰部高度。開始後頭頂到腳底都要入鏡；沒拍到時教練會用語音提醒。</li>
+        <li><strong>選擇流派與指導方式</strong>：點「練習設定」選擇所屬流派（支援八大流派），並依道場禮儀選擇「教練說話的方式」：「行射即時微調」或「道場審査靜音」。</li>
+        <li><strong>開始練習</strong>：按「開始練習」後，上方的射法八節圖會即時標出目前的節；需要修正時，指導卡以朱色箭頭指出方向，到位時以藍色 ○ 確認，同時以語音提示。每射完一射可按「記為一射」，射完一輪按「結束本輪」。</li>
+        <li><strong>看報告與錄影回放</strong>：結束後按「上一輪」旁的「看報告」，先看下次練習的處方，再看逐射八節評分與慢動作錄影回放。過去的練習都在「練習紀錄」。</li>
+        <li><strong>自動縮放與錄影</strong>：「練習設定 → 鏡頭與錄影」可開關「鏡頭自動縮放」與「同步錄影」。錄影只存在您的手機，不會上傳；詳見<a href="./privacy.html">隱私權政策</a>。</li>
+        <li><strong>安全提醒</strong>：請於正式道場或安全練習空間使用，腳架要放在射線與箭道之外，切勿於舉弓引滿時低頭操作螢幕。</li>
+      </ol>
+
+      <h3>支援流派與系統校準</h3>
+      <div tabindex="0" role="region" aria-labelledby="ryuha-caption" class="table-wrapper">
+        <table class="ryuha-table">
+          <caption id="ryuha-caption">內建八大弓道流派設定（8 Built-in Ryūha Profiles）</caption>
+          <thead>
+            <tr>
+              <th scope="col">流派名稱 / School</th>
+              <th scope="col">射系 / Lineage</th>
+              <th scope="col">主要檢核特徵 / Key Calibration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">全日本弓道連盟（ANKF）</th>
+              <td>現代正面標準 / Shomen Standard</td>
+              <td>均衡五重十文字、45° 打起し與穩定会張力基準。</td>
+            </tr>
+            <tr>
+              <th scope="row">小笠原流（Ogasawara）</th>
+              <td>正面禮射系 / Ceremonial Shomen</td>
+              <td>嚴格縱橫軸對稱、穩重軀幹中軸與端正殘心收勢。</td>
+            </tr>
+            <tr>
+              <th scope="row">日置流印西派（Heki Insai）</th>
+              <td>斜面貫徹系 / Shamen</td>
+              <td>強調斜面起弓、弓手剛直推展與銳利離れ追蹤。</td>
+            </tr>
+            <tr>
+              <th scope="row">日置流雪荷派（Heki Sekka）</th>
+              <td>斜面系 / Shamen</td>
+              <td>柔和斜面移行與肩線平衡、強調伸合い張力延展。</td>
+            </tr>
+            <tr>
+              <th scope="row">日置流道雪派（Heki Dosetsu）</th>
+              <td>斜面古流 / Classical Shamen</td>
+              <td>低穩打起し高度與強烈縱軸貫徹檢核。</td>
+            </tr>
+            <tr>
+              <th scope="row">日置流竹林派（Heki Chikurin）</th>
+              <td>斜面系 / Shamen</td>
+              <td>平衡斜面構弓與雙肩水平度、肘部高度微調。</td>
+            </tr>
+            <tr>
+              <th scope="row">本多流（Honda）</th>
+              <td>正面開拓系 / Shomen</td>
+              <td>高打起し幅度與寬廣殘心展開校準。</td>
+            </tr>
+            <tr>
+              <th scope="row">大射道教（Daishadokyo）</th>
+              <td>正面高舉系 / High-Elevation Shomen</td>
+              <td>高角度打起し、大開引分け與延展式離れ檢核。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>常見問題排除</h3>
+      <ul>
+        <li><strong>無法開啟鏡頭或無畫面</strong>：請至系統「設定 → 弓道實時口語教練」確認已允許相機權限；也可點上方的鏡頭按鈕切換前後鏡頭。</li>
+        <li><strong>聽不到語音指導</strong>：請確認「教練說話的方式」不是「道場審査靜音」、上方的語音按鈕沒有靜音，並確認手機實體靜音鍵與媒體音量已開啟。</li>
+        <li><strong>畫面顯示「相機引擎意外中止」</strong>：App 會自動重新啟動分析引擎並以語音提示，這一輪的紀錄不會保存，請再按「開始練習」。若連續發生，請關閉 App 後重新開啟。</li>
+        <li><strong>骨架點晃動或辨識不穩</strong>：請避免強背光直射鏡頭，並確認射手與背景具足夠明暗對比。</li>
+      </ul>
+    </section>
+
+    <section id="en-support" lang="en">
+      <h2>English Support &amp; Quick Start</h2>
+      <ol>
+        <li><strong>Interface Language</strong>: The app interface and spoken coaching are in Traditional Chinese. Button names are given below in Chinese with English explanations.</li>
+        <li><strong>Camera Setup (架設手機)</strong>: Mount the phone upright on a tripod about 3 meters in front of the archer at waist height. Your whole body, head to feet, must stay in frame; the coach tells you by voice if it does not.</li>
+        <li><strong>School &amp; Coaching Style (練習設定)</strong>: Open 練習設定 (Practice Settings) to pick one of 8 classical Kyudo schools and choose how the coach speaks: 行射即時微調 (live corrections) or 道場審査靜音 (quiet dojo mode).</li>
+        <li><strong>Practice (開始練習)</strong>: Tap 開始練習 (Start Practice). The eight-stage Hassetsu rail marks the current stage; a vermilion arrow shows which way to correct and a blue circle confirms when you are in position, with spoken cues. Tap 記為一射 (Count a shot) after each shot and 結束本輪 (End Round) when done.</li>
+        <li><strong>Report &amp; Replay (看報告)</strong>: Tap 看報告 (View Report) next to 上一輪 (Last Round) for the next-practice prescription, per-shot stage scores, and slow-motion replay. Past rounds are in 練習紀錄 (Practice History).</li>
+        <li><strong>Auto Zoom &amp; Recording</strong>: In 練習設定 → 鏡頭與錄影 you can turn auto zoom and session recording on or off. Recordings stay on your phone and are never uploaded; see the <a href="./privacy.html">Privacy Policy</a>.</li>
+        <li><strong>No Audio</strong>: Make sure the coaching style is not quiet dojo mode, the speaker button at the top is not muted, media volume is up, and the ring/silent switch is off.</li>
+      </ol>
+
+      <h3>Contact Developer</h3>
+      <p>Need help, found a posture-detection edge case, or want to suggest a Kyudo calibration improvement? Reach us directly via GitHub Issues.</p>
+      <a class="cta-link" href="https://github.com/laihenyi/kyudo-coach/issues">前往技術支援回報 / Open Support Issue</a>
+    </section>
+
+    <footer class="site-footer">
+      <p>弓道實時口語教練 · Kyudo AI Voice Coach · <a href="./privacy.html">隱私權政策 Privacy Policy</a></p>
+    </footer>
+  </main>
+</body>
+</html>
